@@ -1,0 +1,8 @@
+.env
+.venv/
+venv/
+__pycache__/
+faiss_index/
+*.log
+.vscode/
+.streamlit/secrets.toml
