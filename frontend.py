@@ -8,6 +8,16 @@ from datetime import datetime
 
 import streamlit as st
 
+# Load Streamlit Cloud secrets before importing backend
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+
+    if "GROQ_MODEL" in st.secrets:
+        os.environ["GROQ_MODEL"] = st.secrets["GROQ_MODEL"]
+except Exception:
+    pass
+
 from backend import DocProcessor, get_vector_manager, research_assistant_app, setup_logger
 
 logger = setup_logger(__name__)
